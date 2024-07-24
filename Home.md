@@ -91,7 +91,7 @@ This structure should look familiar: attributes are defined at the top, there's 
 
 This raises the question: how does Rio detect when a component changes?
 
-# Observing Attributes (aka, I feel watched!)
+# Observing Attributes
 
 As we've just seen, one of the reasons Rio components are dataclasses is convenience. Notice how in the `dataclass` version of `Animal`, we are explicitly informing Python which fields the class has, and their types. For example, we're writing `name: str`. Because of this, Python knows exactly that each animal will have a field named `name`, and that the value of that field
 will always be a string.
