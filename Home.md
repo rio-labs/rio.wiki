@@ -12,7 +12,7 @@ We are currently working on technical description for:
 - How does the Client-Server Communication work?
 - How does our Layouting work?
 
-## Components are Dataclasses
+# Components are Dataclasses
 
 Among the numerous classes and functions in Rio, one stands out as indispensable: `rio.Component`. This base class is omnipresent throughout the code, forming the foundation for every component in an app, including both user-defined and built-in components.
 
