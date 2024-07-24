@@ -91,7 +91,7 @@ This structure should look familiar: attributes are defined at the top, there's 
 
 This raises the question: how does Rio detect when a component changes?
 
-## Observing Attributes (aka, I feel watched!)
+# Observing Attributes (aka, I feel watched!)
 
 As we've just seen, one of the reasons Rio components are dataclasses is convenience. Notice how in the `dataclass` version of `Animal`, we are explicitly informing Python which fields the class has, and their types. For example, we're writing `name: str`. Because of this, Python knows exactly that each animal will have a field named `name`, and that the value of that field
 will always be a string.
@@ -113,3 +113,25 @@ class MyClass:
 ```
 
 This is why it's crucial to always assign a new value to a component's attribute when you change it. If you modify an attribute without assignment (for example, by appending to a list), Python won't trigger `__setattr__`, and Rio won't know that your component needs to be updated. If your component seems unresponsive, check your code to ensure you are assigning a new values to the attributes.
+
+# Diffing & Reconciliation
+
+So, Rio has detected that your component has changed, `build` has been called, and a new set of components has been created. What happens next? Should Rio simply discard the old components and replace them with the new ones? No! The previous components may contain a lot of important state that needs to be preserved.
+
+Imagine this scenario: a user has entered the perfect cat name into your app, toggled some switches, and selected an item from a dropdown menu. Then, they trigger an event, perhaps by pressing a button or resizing the window. Your event handler is called and updates a component. If Rio were to replace the old components with the new ones, that precious cat name would be lost forever.
+
+Instead, Rio uses a set of techniques called **diffing & reconciliation**. The first step is to find matches between the old and new components. For instance, if the `build` function previously returned a `TextInput` and returns a `TextInput` again, it's likely the same component with updated state. This process of finding matching pairs is known as diffing.
+
+The basic idea is simple: Rio recursively walks the new and old output of the build function. If it encounters two components of the same type, they are considered a match. Rio then continues the search into the component's children, looking for matches there as well. If two components do not match, the recursive search stops, and the component is considered new.
+
+This "structural" matching works well in most cases and identifies most matches. However, there are situations where it isn't sufficient. For example, imagine a list of many components. Depending on the user's actions, new components may be added or removed, changing the order of existing entries. If we were to simply match the first component in the old list with the first in the new list, we'd quickly encounter problems. To avoid this, Rio uses a second technique based on explicit keys. You might have noticed a `key` parameter in a Rio component before. This optional parameter is common to all components, and some even require you to set one.
+
+If a component in the `build` output has the same key as a component in the previous output, they are always considered a match, regardless of changes in their parent or overall position. This allows Rio to track components that have moved and update them accordingly.
+
+Now, with matching pairs of components identified, the **reconciliation** step begins. Rio compares the paired components and determines which attributes to retain from each version:
+
+1. Attributes which you have explicitly set on the new component always take priority
+2. Attributes which have changed on the previous component after their initialization are retained
+3. Finally, any other attributes are taken from the new component
+
+These rules strike a good balance, always honoring new values while preserving the previous state _if it was likely intentionally set_.
