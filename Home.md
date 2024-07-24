@@ -1,4 +1,4 @@
-# Welcome to the rio wiki!
+# Welcome to the Rio wiki!
 
 We recently launched Rio, our new framework designed to help you create web and local applications using just pure Python. The response from our community has been overwhelmingly positive and incredibly motivating for our team.
 
