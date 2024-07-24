@@ -90,3 +90,26 @@ class CatInput(rio.Component):
 This structure should look familiar: attributes are defined at the top, there's no `__init__` function, and a `build` method is used to create the component's user interface. Whenever any of the attributes change, build is called again, updating the component accordingly.
 
 This raises the question: how does Rio detect when a component changes?
+
+## Observing Attributes (aka, I feel watched!)
+
+As we've just seen, one of the reasons Rio components are dataclasses is convenience. Notice how in the `dataclass` version of `Animal`, we are explicitly informing Python which fields the class has, and their types. For example, we're writing `name: str`. Because of this, Python knows exactly that each animal will have a field named `name`, and that the value of that field
+will always be a string.
+
+Compare that to the regular class. We're telling Python that the `__init__` function accepts a parameter called `name`, and we copy that value into the class, but we never tell Python about it. The interpreter has no clue which fields the class comes with, and what their datatypes are.
+
+Explicit fields are not only a good idea, because they help out other developers reading your code, but because libraries such as Rio can read them as well. Because we have explicitly listed our fields, Rio now knows which values the class has, and will watch those for changes for us. How? Simple, using `__setattr__`.
+
+Python classes can have magic methods. You've seen these before, they're methods starting & ending with two underscores. `__init__` is one of those methods.
+
+Another method is `__setattr__`. Python calls this function each time you assign a value to a class's attribute. You can use this to store values in a JSON value, whenever they're assigned to. Or maybe you're debugging code and want to `print` new values when they change. Or, of course, maybe you want to be informed whenever an attribute changes, so you can rebuild the UI. This is
+exactly what Rio does.
+
+```py
+class MyClass:
+    def __setattr__(self, name, value):
+        print(f"Setting {name} to {value}")
+        self.__dict__[name] = value
+```
+
+This is why it's crucial to always assign a new value to a component's attribute when you change it. If you modify an attribute without assignment (for example, by appending to a list), Python won't trigger `__setattr__`, and Rio won't know that your component needs to be updated. If your component seems unresponsive, check your code to ensure you are assigning a new values to the attributes.
