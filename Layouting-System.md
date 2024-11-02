@@ -1,8 +1,8 @@
-## Rio Deep Dive Part 2: A Fresh Layouting System
+# Rio Deep Dive Part 2: A Fresh Layouting System
 
 When it comes to building modern apps, components are just the beginning, it’s the layouting that pulls them together into a cohesive, user-friendly interface. In our last article, we took a closer look at components, the essential pieces of any app. Now, let’s shift our focus to the layout system that arranges them harmoniously. Designing a layout system isn’t a one-size-fits-all task; different frameworks bring unique strengths, with CSS often at the center of debate. As we designed Rio's layout system, we aimed for something Pythonic, simple, flexible, and efficient—a system that keeps developers focused on their app’s function, not the complexities of positioning. Here, we’ll break down the core principles behind Rio’s two-step approach to layouting, where each component starts by defining its own natural size before the available space is thoughtfully distributed.
 
-## What Makes a Great Layout System
+# What Makes a Great Layout System
 
 Each UI framework approaches layouting differently, all with their own unique strengths and quirks. There's of course the _polarizing incumbent_, CSS, but also the many systems built into popular frameworks like Flutter, QT, and others. Before we got to designing our own, we took a step back to understand what makes a great layout system. Here are some key principles we identified:
 
@@ -23,12 +23,12 @@ Each UI framework approaches layouting differently, all with their own unique st
   layouting system should be automatically convertible to CSS, maybe with some
   JavaScript sprinkled in occasionally for dynamic calculations.
 
-## Rio’s Approach: Two-Step Layouting
+# Rio’s Approach: Two-Step Layouting
 
 We've decided on a two-step layouting system that balances simplicity and
 flexibility. Here's how it works:
 
-### Step 1: Natural Size Calculation
+## Step 1: Natural Size Calculation
 
 First, each component determines how much space it needs to fit its content. We
 call this the component's "natural size."
@@ -46,7 +46,7 @@ This process starts at the leaves of the component tree, i.e. first components
 without any children are calculated, then their parents, and so on, until the
 entire tree has computed its natural width & height.
 
-### Step 2: Space Distribution
+## Step 2: Space Distribution
 
 Once each component has determined its natural size, we must decide how to
 allocate the available space. For example, in a large window with only a button,
@@ -56,7 +56,7 @@ There isn't a real reason to prefer one over the other. We are solving this, by
 simply giving _all_ space to the button. If you don't want for that to happen,
 you can explicitly set the button's alignment, and Rio will take it into account.
 
-### An Example
+## An Example
 
 Imagine a simple `rio.Row` containing a `rio.Text` and a `rio.Switch`. First, we
 need to calculate the natural size of all components. We'll start with
@@ -89,7 +89,7 @@ superfluous space is available, all space will be given to that component. If
 there are multiple components that are marked to grow, the space will be
 distributed proportionally just between those components.
 
-## Implementation
+# Implementation
 
 The system described above is what we call our reference layouting system. It
 isn't actually implemented like this in code, but rather as a set of CSS rules,
@@ -102,7 +102,7 @@ internal CSS rules rather than the algorithm itself.
 Best of all, you'll never have to see a single line of CSS. All of this is
 handled by Rio internally, so you can focus on building your app.
 
-## Limitations and Trade-offs
+# Limitations and Trade-offs
 
 While Rio’s layout system is powerful and flexible, it isn't perfect. In the
 interest of full transparency, we'd like to share some limitations that we've
