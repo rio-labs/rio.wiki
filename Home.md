@@ -8,7 +8,7 @@ With the praise has come a wave of curiosity. The most common question we've enc
 - What are Components?
 - How does observing Attributes work?
 - How does Diffing and Reconciliation work?
+- How does our Layouting work?
 
 **We are working on technical description for:**
 - How does the Client-Server Communication work?
-- How does our Layouting work?
