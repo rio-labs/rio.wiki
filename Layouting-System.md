@@ -56,7 +56,7 @@ There isn't a real reason to prefer one over the other. We are solving this, by
 simply giving _all_ space to the button. If you don't want for that to happen,
 you can explicitly set the button's alignment, and Rio will take it into account.
 
-## An Example
+## Example
 
 Imagine a simple `rio.Row` containing a `rio.Text` and a `rio.Switch`. First, we
 need to calculate the natural size of all components. We'll start with
