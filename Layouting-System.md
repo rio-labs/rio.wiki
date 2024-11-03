@@ -3,7 +3,7 @@
 When it comes to building modern apps, components are just the beginning, it’s the layouting that pulls them together into a cohesive, user-friendly interface. In our last topic, we took a closer look at components, the essential pieces of any app. Now, let’s shift our focus to the layout system that arranges them harmoniously. Designing a layout system isn’t a one-size-fits-all task; different frameworks bring unique strengths, with CSS often at the center of debate. As we designed Rio's layout system, we aimed for something Pythonic, simple, flexible, and efficient—a system that keeps developers focused on their app’s function, not the complexities of positioning. Here, we’ll break down the core principles behind Rio’s two-step approach to layouting, where each component starts by defining its own natural size before the available space is thoughtfully distributed.
 
 Take a look at our playground, where you can try out our layout concept firsthand with just a click and receive real-time feedback.
-[Layouting Quickstart:](https://rio.dev/docs/howto/layout-guide)
+[Layouting Quickstart](https://rio.dev/docs/howto/layout-guide)
 
 # What Makes a Great Layout System
 
