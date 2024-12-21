@@ -21,6 +21,7 @@ We created Rio to address the challenges Python developers face when building mo
 Unlike wrapper frameworks, which add layers of abstraction and often suffer from performance issues, Rio was built from scratch. This approach avoids the overhead and inefficiencies common in wrapped frameworks and ensures compatibility, and a cleaner development experience. By embracing a native architecture tailored specifically for Python, Rio delivers a faster, more reliable platform for developers.
 
 Rio eliminates the traditional divide between frontend and backend. Its automated communication simplifies development, removing the need for defining endpoints or sending requests manually. Inspired by the best aspects of frameworks like Flutter and React, Rio introduces a declarative interface, reusable components, and dynamic attribute binding to Python. These features enable developers to create powerful and maintainable applications with minimal effort.
+
 Rio reduces repetitive tasks and enhances productivity with built-in support for modern developer experience, such as hot reloading, static typing, targeted error messages in both the console and GUI. Its clean structure and unlimited GUI designs with fully customizable and reusable components make it versatile enough for hobby projects, proof of concepts, and production-grade applications alike.
 
 
