@@ -138,7 +138,7 @@ Here:
 * The build function uses counter to define what the component displays.
 * Changing `self.counter` triggers a rebuild automatically.
 
-Watching for State Assignments
+**Watching for State Assignments**
 
 Rio detects state changes when state variables are assigned new values. For example:
 ```py
@@ -148,7 +148,7 @@ However, some operations, like appending to a list, do not involve assignments a
 ```py
 self.counter_list.append(42)  # Not detected
 ```
-Manually Triggering Rebuilds
+**Manually Triggering Rebuilds**
 
 In scenarios where state changes cannot be auto-detected, you can manually notify Rio by calling `self.force_refresh()`:
 
