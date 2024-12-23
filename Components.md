@@ -4,7 +4,7 @@ Among the numerous classes and functions in Rio, one stands out as indispensable
 
 Components in Rio have several key responsibilities. Primarily, they manage the state of your app. For instance, when a user enters text into a `rio.TextInput`, you'll need to store that value. Simply asking for user input without saving it won't make for a satisfying user experience.
 
-To streamline value storage, all Rio components are designed to automatically function as `dataclass`es. Dataclasses in Python help reduce boilerplate code for many simple classes. For example, if you need to store information about a customer, without using dataclasses, your code might look like this:
+To streamline value storage, all Rio components are designed to automatically function as `dataclass`. Dataclasses in Python help reduce boilerplate code for many simple classes. For example, if you need to store information about a customer, without using dataclasses, your code might look like this:
 
 ```python
 class Cat:
