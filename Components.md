@@ -85,9 +85,7 @@ This raises the question: how does Rio detect when a component changes?
 
 # Rio's Component Flow
 
-Rio's component system ensures predictable, modular, and state-driven UI development. This guide outlines the core principles of Rio's Component Flow and best practices for working with components. 
-
-**Core Principles of Rio Components:**
+Rio's component system ensures predictable, modular, and state-driven UI development. Rio components always follow the same pattern:
 
 * **State Initialization:** When a component is created, its state is initialized. This state represents the internal data that the component manages.
 
