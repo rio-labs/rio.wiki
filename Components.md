@@ -77,6 +77,144 @@ This structure should look familiar: attributes are defined at the top, there's 
 
 This raises the question: how does Rio detect when a component changes?
 
+
+
+
+
+
+
+# Rio's Component Flow
+
+Rio's component system ensures predictable, modular, and state-driven UI development. This guide outlines the core principles of Rio's Component Flow and best practices for working with components. 
+
+**Core Principles of Rio Components:**
+
+* **State Initialization:** When a component is created, its state is initialized. This state represents the internal data that the component manages.
+
+* **Build Method:** The build method is responsible for defining the visual and functional representation of the component. It is called to determine what should be displayed based on the current state.
+
+* **State Changes:** User interactions or external events can trigger changes in the component's state.
+
+* **Automatic Rebuild:** When Rio detects a state change (via assignments to state variables), it automatically triggers a rebuild of the component. The build method is rerun to reflect the updated state.
+
+**Internal State of Rio Components**
+
+Rio components encapsulate internal state to manage their behavior and display. Examples include:
+
+* **Built-in State:** Predefined properties like `min_width`, `alignment`, etc.
+* **Custom State:** User-defined variables declared within the component class.
+
+Example:
+
+```py
+class MyRoot(rio.Component):
+    """
+    A simple counter component. Displays a number and a button to increment it.
+    """
+
+    counter: int = 0  # Custom state variable
+
+    def _on_press(self) -> None:
+        self.counter += 1  # State change triggers rebuild
+
+    def build(self) -> rio.Component:
+        return rio.Column(
+            rio.Text(
+                str(self.counter),
+                justify="center",
+            ),
+            rio.Button(
+                "Increment",
+                icon="material/add",
+                on_press=self._on_press,
+            ),
+            spacing=1,
+            align_x=0.5,
+            align_y=0.5,
+        )
+```
+
+Here:
+
+* counter is part of the component's state.
+* The build function uses counter to define what the component displays.
+* Changing `self.counter` triggers a rebuild automatically.
+
+Watching for State Assignments
+
+Rio detects state changes when state variables are assigned new values. For example:
+```py
+self.counter += 1  # Detected and rebuild triggered
+```
+However, some operations, like appending to a list, do not involve assignments and thus are not automatically detected:
+```py
+self.counter_list.append(42)  # Not detected
+```
+Manually Triggering Rebuilds
+
+In scenarios where state changes cannot be auto-detected, you can manually notify Rio by calling `self.force_refresh()`:
+
+Example:
+```py
+class MyRoot(rio.Component):
+    """
+    A counter component that tracks all past values.
+    """
+
+    counter: list[int] = [0]  # Custom state variable
+
+    def _on_press(self) -> None:
+        next_value = len(self.counter)
+        self.counter.append(next_value)  # No assignment; not auto-detected
+        self.force_refresh()  # Manually trigger rebuild
+
+    def build(self) -> rio.Component:
+        return rio.Column(
+            *[
+                rio.Text(
+                    str(value),
+                    justify="center",
+                )
+                for value in self.counter
+            ],
+            rio.Button(
+                "Increment",
+                icon="material/add",
+                on_press=self._on_press,
+            ),
+            spacing=1,
+            align_x=0.5,
+            align_y=0.5,
+        )
+```
+Here:
+
+* `self.counter.append(next_value)` modifies the state but does not trigger a rebuild.
+* `self.force_refresh()` is used to ensure the build function reflects the changes.
+
+**Best Practices for Component Flow**
+
+1. **Encapsulate State:** Declare state variables within the component class to keep them isolated and manageable.
+2. **Use Assignments:** Favor assignments for state changes whenever possible to leverage Rio's automatic rebuild detection.
+3. **Call** `force_refresh` **When Necessary:** For state changes not involving assignments, always call `self.force_refresh()` to notify Rio.
+4. **Avoid External Modifications:** Keep state manipulation confined to the component. This prevents unpredictable behavior and ensures consistency.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Observing Attributes
 
 As we've just seen, one of the reasons Rio components are dataclasses is convenience. Notice how in the `dataclass` version of `Animal`, we are explicitly informing Python which fields the class has, and their types. For example, we're writing `name: str`. Because of this, Python knows exactly that each animal will have a field named `name`, and that the value of that field
